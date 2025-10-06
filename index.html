@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsche Zugfahrten - Familienfreundliche Reisen</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #1a75ff, #66a3ff);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .train-container {
+            position: fixed;
+            bottom: 50px;
+            left: -200px;
+            z-index: 1;
+            animation: moveTrain 20s linear infinite;
+        }
+
+        .train {
+            font-size: 80px;
+        }
+
+        @keyframes moveTrain {
+            from { left: -200px; }
+            to { left: 100vw; }
+        }
+
+        .clouds {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .cloud {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            animation: moveCloud linear infinite;
+        }
+
+        @keyframes moveCloud {
+            from { left: -100px; }
+            to { left: 100vw; }
+        }
+
+        header {
+            background-color: rgba(0, 51, 153, 0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .route-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s;
+        }
+
+        .route-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .family-features {
+            background-color: #e6f3ff;
+            border-left: 4px solid #1a75ff;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .price-tag {
+            background-color: #00cc44;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .book-button {
+            background-color: #1a75ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .book-button:hover {
+            background-color: #0052cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="clouds"></div>
+    <div class="train-container">
+        <div class="train">🚂🚃🚃🚃</div>
+    </div>
+
+    <header>
+        <h1>Deutsche Zugfahrten</h1>
+        <p>Entdecken Sie Deutschland mit der ganzen Familie!</p>
+    </header>
+
+    <div class="container">
+        <div class="route-card">
+            <h2>Berlin → München</h2>
+            <div class="family-features">
+                <h3>👨‍👩‍👧‍👦 Familienvorteile:</h3>
+                <ul>
+                    <li>Kinderspielbereich im Zug</li>
+                    <li>Familienabteil garantiert</li>
+                    <li>Kinder bis 14 Jahre reisen kostenlos</li>
+                </ul>
+            </div>
+            <p>Dauer: 4 Stunden</p>
+            <p class="price-tag">Ab €59,99 pro Erwachsener</p>
+            <button class="book-button">Jetzt buchen</button>
+        </div>
+
+        <div class="route-card">
+            <h2>Hamburg → Frankfurt</h2>
+            <div class="family-features">
+                <h3>👨‍👩‍👧‍👦 Familienvorteile:</h3>
+                <ul>
+                    <li>Kindermenü inklusive</li>
+                    <li>Entertainmentsystem</li>
+                    <li>Familienrabatt 20%</li>
+                </ul>
+            </div>
+            <p>Dauer: 3.5 Stunden</p>
+            <p class="price-tag">Ab €49,99 pro Erwachsener</p>
+            <button class="book-button">Jetzt buchen</button>
+        </div>
+
+        <div class="route-card">
+            <h2>Köln → Dresden</h2>
+            <div class="family-features">
+                <h3>👨‍👩‍👧‍👦 Familienvorteile:</h3>
+                <ul>
+                    <li>Überraschungspaket für Kinder</li>
+                    <li>Extra Gepäck kostenlos</li>
+                    <li>Familienzone mit Tischspielen</li>
+                </ul>
+            </div>
+            <p>Dauer: 4.5 Stunden</p>
+            <p class="price-tag">Ab €54,99 pro Erwachsener</p>
+            <button class="book-button">Jetzt buchen</button>
+        </div>
+    </div>
+
+    <script>
+        function createCloud() {
+            const clouds = ['☁️', '🌥️', '⛅'];
+            const cloud = document.createElement('div');
+            cloud.className = 'cloud';
+            cloud.textContent = clouds[Math.floor(Math.random() * clouds.length)];
+            cloud.style.top = Math.random() * 50 + 'vh';
+            cloud.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            cloud.style.animationDuration = (Math.random() * 30 + 20) + 's';
+            
+            document.querySelector('.clouds').appendChild(cloud);
+            
+            cloud.addEventListener('animationend', () => {
+                cloud.remove();
+            });
+        }
+
+        setInterval(createCloud, 2000);
+    </script>
+</body>
+</html>
+
